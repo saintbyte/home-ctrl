@@ -113,12 +113,7 @@ Authorization: Bearer your-token-here
 
 **GET** `/api/v1/yandex-weather`
 
-Returns the latest Yandex Weather data stored in memory (downloaded by the background task).
-
-**Headers:**
-```
-Authorization: Bearer your-token-here
-```
+Returns the latest Yandex Weather data stored in memory (downloaded by the background task). No authentication required.
 
 **Response:**
 ```json

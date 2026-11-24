@@ -40,6 +40,8 @@ func (r *Router) SetupRoutes() {
 	// Auth routes
 	r.setupAuthRoutes()
 
+	r.setupPublicWeatherRoutes()
+
 	// Protected routes (require authentication)
 	r.setupProtectedRoutes()
 
@@ -64,6 +66,13 @@ func (r *Router) setupPublicRoutes() {
 
 	certHandler := NewCertificateHandler(r.config)
 	certHandler.SetupRoutes(publicGroup)
+}
+
+func (r *Router) setupPublicWeatherRoutes() {
+	publicWeatherGroup := r.router.Group("/api/v1")
+
+	weatherHandler := handlers.NewWeatherHandler(r.weather)
+	weatherHandler.SetupRoutes(publicWeatherGroup)
 }
 
 // setupAuthRoutes sets up authentication-related routes
@@ -94,9 +103,6 @@ func (r *Router) setupProtectedRoutes() {
 
 	taskHandler := handlers.NewTaskHandler(r.config, r.sched)
 	taskHandler.SetupRoutes(protectedGroup)
-
-	weatherHandler := handlers.NewWeatherHandler(r.weather)
-	weatherHandler.SetupRoutes(protectedGroup)
 }
 
 // SetupRoutesOn sets up routes on a specific router
